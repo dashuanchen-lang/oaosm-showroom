@@ -4,14 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="theme-color" content="#171a1d">
-<title>OAOSM · 澄庭门窗体验馆 | Courtyard Pavilion</title>
+<title>OAOSM·五金·门窗体验馆</title>
 <link rel="icon" href="data:,">
-<link rel="preload" href="./view-5c4e1461e4.js" as="script" fetchpriority="high">
+<link rel="preload" href="./view-d25ddbf211.js" as="script" fetchpriority="high">
 
 <script>
 // Run before first paint. A locked portrait browser can still display a wide
 // stage. All renderer, hit-test and pointer coordinates stay in stage space.
 (function(){
+  // Give direct English links the right tab caption even before the viewer downloads.
+  var tab=document.querySelector('title')
+  tab.dataset.zh=tab.textContent
+  if(new URLSearchParams(location.search).get('lang')==='en')tab.textContent='OAOSM · Window & Door Hardware Showroom'
   var html=document.documentElement
   var touch=matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>0&&matchMedia('(hover:none)').matches||/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)
   var vp=window.showroomViewport={
@@ -433,6 +437,19 @@ html.touch{
 #point.draggable{cursor:ew-resize}
 #hud #point.draggable.near:after{inset:0 -7px;background:linear-gradient(90deg,#fff,#fff) left center/7px 2px no-repeat,linear-gradient(90deg,#fff,#fff) right center/7px 2px no-repeat;filter:drop-shadow(0 0 1px #0006)}
 #bar button:disabled{opacity:.75;cursor:default}
+/* Leave the centre status pill clear when the full wordmark is visible. */
+:lang(en) #title{letter-spacing:0;line-height:1.2;text-wrap:balance}
+@media(min-width:1101px){
+ #hud:has(#readout:not([hidden])) .identity{max-width:calc(32vw - var(--pad) - 10px)}
+ .touch #hud:has(#readout:not([hidden])) .identity{max-width:calc(26vw - var(--ui-left) - 10px)}
+ .identity>div{min-width:0}
+ .identity i{flex:none}
+}
+@media(min-width:1101px) and (max-width:1399px){
+ .identity{gap:11px}
+ html:not(.touch) .identity img{width:112px}
+ #title{font-size:clamp(14px,1.22vw,17px);letter-spacing:.5px}
+}
 #hud #readout{max-width:36%;font-weight:500;top:max(4.1%,var(--safe-top));gap:10px}
 #hud #readout b{font:500 14px 'Segoe UI','Microsoft YaHei UI',Arial,sans-serif;overflow:hidden;text-overflow:ellipsis}
 #hud #readout span{font:600 13px Consolas,monospace;letter-spacing:.5px}
@@ -871,5 +888,5 @@ html.rotated #catalogPanel{transform:translate(-50%,-50%) rotate(90deg)}
   },true)
 })()
 </script>
-<script id="viewerScript" src="./view-5c4e1461e4.js"></script>
+<script id="viewerScript" src="./view-d25ddbf211.js"></script>
 </body></html>
