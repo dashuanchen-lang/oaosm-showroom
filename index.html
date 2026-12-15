@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#171a1d">
 <title>OAOSM · 澄庭门窗体验馆 | Courtyard Pavilion</title>
 <link rel="icon" href="data:,">
-<link rel="preload" href="./view-783b2cc71f.js" as="script" fetchpriority="high">
+<link rel="preload" href="./view-c547cb9a3a.js" as="script" fetchpriority="high">
 
 <script>
 // Run before first paint. A locked portrait browser can still display a wide
@@ -482,6 +482,17 @@ html.touch{
 #holdMark svg{width:19px;height:19px;stroke:currentColor;stroke-linejoin:round;stroke-linecap:round;stroke-width:1.8;fill:none}
 @media(prefers-reduced-motion:no-preference){#holdMark svg{animation:shake .36s ease-out}}
 
+/* Contact cue for the seated sliding leaf, anchored to the grip in world space. */
+#resistance{position:absolute;pointer-events:none;z-index:6;width:22px;height:22px;transform:translate(-50%,-50%);color:#fff}
+#resistance:before,#resistance:after{content:"";position:absolute;inset:0;border-radius:50%;border:1.7px solid;box-shadow:0 0 0 1px #19243080,inset 0 0 0 1px #19243080}
+#resistance:after{inset:5px;background:#ff974b}
+@media(prefers-reduced-motion:no-preference){
+ #resistance:before{animation:resist-wave .28s ease-out 2 both}
+ #resistance:after{animation:resist-tap .28s ease-in-out 2 both}
+ @keyframes resist-wave{0%{opacity:1;transform:scale(.68)}100%{opacity:0;transform:scale(2.35)}}
+ @keyframes resist-tap{0%,100%{transform:translateX(0)}28%{transform:translateX(3px)}62%{transform:translateX(-2px)}}
+}
+
 /* Native modal isolation keeps held movement and outside taps off the canvas.
    The browser promotes <dialog> out of the stage transform, so rotate it once here. */
 #catalogPanel {
@@ -720,6 +731,14 @@ html.rotated #catalogPanel{transform:translate(-50%,-50%) rotate(90deg)}
 #catalogPanel .cat-filters:not([hidden])+.cat-body{scrollbar-width:none}
 #catalogPanel .cat-filters:not([hidden])+.cat-body::-webkit-scrollbar{display:none}
 
+
+/* One live walkthrough, distinct from optional archived clips. */
+#catalogPanel .cat-walkthrough{margin:8px 0 12px;gap:3px;padding:2px 3px 2px 10px;border:1px solid #ffffff18;border-radius:13px;background:#ffffff0e}
+#catalogPanel .cat-walkthrough .cat-go{color:#fafcff;min-height:36px;font-weight:600;letter-spacing:.02em}
+#catalogPanel .cat-walkthrough .cat-go svg{width:17px;height:17px}
+#catalogPanel .cat-walkthrough .cat-copy{flex:none}
+#catalogPanel .cat-walkthrough .cat-go:hover{background:#ffffff0b}
+@media(max-height:540px),(pointer:coarse){#catalogPanel .cat-walkthrough{margin:5px 0 9px;padding-block:0}}
 </style></head>
 <body>
 <canvas id="view" tabindex="0" aria-label="OAOSM 3D"></canvas>
@@ -761,6 +780,7 @@ html.rotated #catalogPanel{transform:translate(-50%,-50%) rotate(90deg)}
 </div>
 <svg id="rail" aria-hidden="true" style="display:none"><path/><path/><path/></svg>
 <button id="point" class="near" hidden><span></span></button>
+<span id="resistance" hidden aria-hidden="true"></span>
 <div id="holdMark" hidden data-icon="lock" aria-hidden="true"></div>
 <svg id="link" hidden aria-hidden="true"><path id="leader"/><circle r="2.2"/></svg>
 <div id="card" hidden>
@@ -821,5 +841,5 @@ html.rotated #catalogPanel{transform:translate(-50%,-50%) rotate(90deg)}
   },true)
 })()
 </script>
-<script id="viewerScript" src="./view-783b2cc71f.js"></script>
+<script id="viewerScript" src="./view-c547cb9a3a.js"></script>
 </body></html>
