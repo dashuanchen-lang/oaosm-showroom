@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#171a1d">
 <title>OAOSM · 澄庭门窗体验馆 | Courtyard Pavilion</title>
 <link rel="icon" href="data:,">
-<link rel="preload" href="./view-4886ce534a.js" as="script" fetchpriority="high">
+<link rel="preload" href="./view-b5134a12ac.js" as="script" fetchpriority="high">
 
 <script>
 // Run before first paint. A locked portrait browser can still display a wide
@@ -739,6 +739,30 @@ html.rotated #catalogPanel{transform:translate(-50%,-50%) rotate(90deg)}
 #catalogPanel .cat-walkthrough .cat-copy{flex:none}
 #catalogPanel .cat-walkthrough .cat-go:hover{background:#ffffff0b}
 @media(max-height:540px),(pointer:coarse){#catalogPanel .cat-walkthrough{margin:5px 0 9px;padding-block:0}}
+
+/* Keep the two door entry points visually identical to a roaming station.
+   Only the transparent target grows on touch screens. */
+#doorPins,#doorPins>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#doorPins>svg{stroke:#fffffff2;stroke-width:1.25;fill:none;filter:drop-shadow(0 1px 1.5px #10151c91)}
+#hud #doorPins button{touch-action:none;outline-offset:3px}
+#hud #doorPins button:focus-visible{outline:2px solid white}
+#hud #doorPins button i{pointer-events:none}
+#hud #doorPins button:disabled{opacity:.86;cursor:default;pointer-events:none}
+#hud #doorPins button:active{background:#ff8d3975}
+#hud #doorPins button:before,#hud #point[data-grip]:after{position:absolute;content:'';border-radius:50%;inset:-2px}
+.touch #hud #doorPins button:before{inset:-5px}
+.touch #hud #point[data-grip]:after{inset:-3px}
+#hud #readout[data-pair] span{font:600 13px 'Segoe UI','Microsoft YaHei UI',Arial,sans-serif;letter-spacing:0}
+#hud #readout[data-away]:before{color:#ffd3af}
+#hud #readout[data-away]:before{display:inline}
+.touch #hud #readout[data-away] span{display:block}
+.touch #hud #readout[data-away] b{display:none}
+.touch #hud #point.near[data-grip]{border-color:#fffc;background:#141f293a;width:36px;height:36px}
+.touch #hud #point.near[data-grip]:before{inset:0}
+.touch #hud #point.near[data-grip] span{width:8px;height:8px}
+#hud #point.near[data-grip].draggable:after{inset:26% -8px}
+#hud #doorPins button:before{clip-path:none}
+@media(max-width:620px){.touch #hud #readout[data-away]{max-width:31%;font-size:11px;padding-inline:8px}}
 </style></head>
 <body>
 <canvas id="view" tabindex="0" aria-label="OAOSM 3D"></canvas>
@@ -763,7 +787,13 @@ html.rotated #catalogPanel{transform:translate(-50%,-50%) rotate(90deg)}
   </nav>
 </header>
 <div id="readout" hidden><span></span><b></b></div>
-<div id="stations"></div><button id="closeup" hidden data-tip="zoom"><i></i></button>
+<div id="stations"></div>
+<div id="doorPins">
+  <svg aria-hidden="true"><path/><path/></svg>
+  <button class="station" type="button" data-handle="left" hidden><i></i></button>
+  <button class="station" type="button" data-handle="right" hidden><i></i></button>
+</div>
+<button id="closeup" hidden data-tip="zoom"><i></i></button>
 <div id="status" role="status" aria-live="polite" hidden></div>
 <div id="keys">
   <div class="keyrow"><button data-key="KeyQ" class="elevation" data-tip="up"><b>Q</b><span data-t="up"></span></button><button data-key="KeyW">W</button><button data-key="KeyE" class="elevation" data-tip="down"><b>E</b><span data-t="down"></span></button></div>
@@ -841,5 +871,5 @@ html.rotated #catalogPanel{transform:translate(-50%,-50%) rotate(90deg)}
   },true)
 })()
 </script>
-<script id="viewerScript" src="./view-4886ce534a.js"></script>
+<script id="viewerScript" src="./view-b5134a12ac.js"></script>
 </body></html>
